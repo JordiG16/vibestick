@@ -1,0 +1,259 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const features = [
+  {
+    title: "Sostenibilidad",
+    description: "Comprometidos con el desarrollo de soluciones ambientales de bajo impacto mediante materiales biodegradables.",
+  },
+  {
+    title: "Fotocatálisis",
+    description: "Tecnología de nanopartículas de TiO2 que elimina contaminantes y malos olores.",
+  },
+  {
+    title: "Calidad Garantizada",
+    description: "Altos estándares de excelencia en la fabricación de cada Eheco-Stick.",
+  },
+  {
+    title: "Aire Puro",
+    description: "Transformamos superficies comunes en filtros de aire inteligentes para tu hogar.",
+  }
+];
+
+const stats = [
+    { value: "97.6%", label: "Aceptación" },
+    { value: "70%", label: "Degradación COVs" },
+    { value: "12m", label: "Efecto Activo" },
+    { value: "80%", label: "Fase Anatasa" }
+];
+---
+
+<!doctype html>
+<html lang="es">
+    <head>
+        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    </head>
+    <body>
+        <Header />
+        
+        <main class="main-content">
+           <section class="hero-full">
+                <div class="hero-inner">
+                    <div class="badge-container vibe-reveal">
+                        <span class="vibe-badge">TECNOLOGÍA MEXICANA</span>
+                    </div>
+                    <h1 class="vibe-title vibe-reveal">Innovación que respiras</h1>
+                    <p class="vibe-description vibe-reveal">
+                        <strong>VibeStick</strong> es una empresa dedicada a transformar la interacción entre el diseño cotidiano y la salud ambiental. 
+                        A través de nuestra innovadora tecnología fotocatalítica, hemos desarrollado una línea de stickers inteligentes que van más allá de la simple decoración.
+                    </p>
+                </div>
+            </section>
+
+            <section class="features-full">
+                <div class="features-grid">
+                    {features.map((f) => (
+                        <div class="feature-card vibe-reveal">
+                            <div class="gradient-dot"></div>
+                            <div class="card-text">
+                                <h3>{f.title}</h3>
+                                <p>{f.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section class="stats-full">
+                <div class="stats-wrapper">
+                    {stats.map((s) => (
+                        <div class="stat-item vibe-reveal">
+                            <span class="stat-num">{s.value}</span>
+                            <span class="stat-txt">{s.label}</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </main>
+
+        <Footer />
+
+        <script>
+            const observerOptions = {
+                threshold: 0.15, // Un poco más de margen para que se note el efecto
+                rootMargin: "0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        // AQUÍ ESTÁ EL TRUCO: se quita la clase al salir de vista (scroll arriba o abajo)
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.vibe-reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        </script>
+    </body>
+</html>
+
+<style>
+    :root {
+        --vibe-gradient: linear-gradient(90deg, #8a2be2 0%, #da1b60 100%);
+        --vibe-purple: #8a2be2;
+        --vibe-pink: #da1b60;
+        --dark-bg: #0f172a;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .main-content { width: 100%; }
+
+    /* --- ANIMACIONES VIBESTICK --- */
+    .vibe-reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(10px);
+        transition: all 0.8s cubic-bezier(0.17, 0.55, 0.55, 1);
+        will-change: transform, opacity, filter;
+    }
+
+    .vibe-reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+    /* Brillo neón dinámico al estar activo */
+    h1.vibe-reveal.active {
+        text-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+    }
+    
+    .stat-item.vibe-reveal.active .stat-num {
+        filter: drop-shadow(0 0 10px rgba(218, 27, 96, 0.3));
+    }
+
+    /* --- HERO DISEÑO ORIGINAL --- */
+    .hero-full {
+        width: 100%;
+        padding: 10rem 5% 6rem;
+        background: radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .hero-inner { width: 100%; max-width: 1600px; }
+
+    .vibe-badge {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: #fff;
+        border: 1px solid rgba(218, 27, 96, 0.2);
+        color: var(--vibe-pink);
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(218, 27, 96, 0.1);
+    }
+
+    .vibe-title {
+        font-size: clamp(3rem, 10vw, 7rem);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        margin-bottom: 2.5rem;
+        background: var(--vibe-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .vibe-description {
+        max-width: 900px;
+        font-size: 1.4rem;
+        line-height: 1.6;
+        color: #475569;
+    }
+
+    /* --- FEATURES --- */
+    .features-full { padding: 4rem 5%; background-color: #fafafa; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; }
+
+    .feature-card {
+        background: #fff;
+        padding: 4rem;
+        border-radius: 40px;
+        border: 1px solid #eee;
+        display: flex;
+        gap: 2rem;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--vibe-purple);
+    }
+
+    .gradient-dot {
+        width: 12px;
+        height: 60px;
+        background: var(--vibe-gradient);
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .card-text h3 { font-size: 2rem; margin: 0 0 1rem 0; font-weight: 800; }
+
+    /* --- STATS --- */
+    .stats-full { background: var(--dark-bg); padding: 8rem 5%; }
+    .stats-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+
+    .stat-num {
+        display: block;
+        font-size: 6rem;
+        font-weight: 900;
+        background: var(--vibe-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.03em;
+    }
+
+    .stat-txt {
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.2rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+        .features-grid, .stats-wrapper { grid-template-columns: 1fr; }
+        .vibe-title { font-size: 4rem; }
+    }
+
+	@media (min-width: 769px) {
+		.features-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		.feature-card {
+			flex-direction: row;
+			padding: 3.5rem;
+		}
+		.gradient-dot {
+			width: 12px;
+			height: 60px;
+    	}	
+}
+</style>

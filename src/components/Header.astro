@@ -1,0 +1,158 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header class="vibe-header">
+    <nav class="vibe-nav">
+       <h2 class="logo">
+    		<a href="/" class="vibe-title-link">{SITE_TITLE}</a>
+	</h2>
+
+        <div class="internal-links">
+            <HeaderLink href="/">Inicio</HeaderLink>
+            <HeaderLink href="/blog">Producto</HeaderLink>
+            <HeaderLink href="/about">Misión</HeaderLink>
+            <HeaderLink href="/videos">Videos</HeaderLink>
+            <HeaderLink href="/acerca">Acerca</HeaderLink>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/vibestick0/" target="_blank" class="social-icon">
+                <span class="sr-only">Instagram</span>
+                <svg viewBox="0 0 16 16" width="24" height="24">
+                    <path fill="currentColor" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.844.047 1.097.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.282.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@vibe.stick4?lang=es-419" target="_blank" class="social-icon">
+                <span class="sr-only">TikTok</span>
+                <svg viewBox="0 0 16 16" width="24" height="24">
+                    <path fill="currentColor" d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"></path>
+                </svg>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<style>
+    .vibe-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px); /* Efecto cristal */
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .vibe-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 1rem 5%;
+    }
+
+
+    .logo a {
+        font-size: 1.5rem;
+        font-weight: 900;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #8a2be2 0%, #da1b60 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-transform: uppercase;
+    }
+
+    .internal-links {
+        display: flex;
+        gap: 2rem;
+    }
+
+    /* Estilo de los links del menú */
+    .internal-links :global(a) {
+        text-decoration: none;
+        color: #475569;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+
+    .internal-links :global(a:hover) {
+        color: #8a2be2;
+    }
+
+    .internal-links :global(a.active)::after,
+    .internal-links :global(a:hover)::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, #8a2be2 0%, #da1b60 100%);
+        border-radius: 2px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .social-icon {
+        color: #475569;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icon:hover {
+        color: #da1b60;
+        transform: scale(1.1);
+    }
+
+
+.logo a {
+    font-size: clamp(1rem, 4vw, 1.4rem); /* Mínimo 1rem, máximo 1.4rem */
+    white-space: nowrap;
+}
+
+/* Punto de corte real para móviles (768px es el estándar) */
+@media (max-width: 500px) {
+    .vibe-nav {
+        padding: 0.8rem 3%;
+        justify-content: center; /* Centra el logo cuando lo demás desaparece */
+    }
+
+    /* Ocultamos links y sociales antes de que choquen con el logo */
+    .internal-links, 
+    .social-links {
+        display: none;
+    }
+
+    .logo a {
+        font-size: 1.2rem;
+    }
+	.logo a {
+    /* Mínimo: 1.1rem, Ideal: 4vw (4% del ancho de pantalla), Máximo: 1.6rem */
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem); 
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    background: linear-gradient(90deg, #8a2be2 0%, #da1b60 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    
+ 
+    white-space: nowrap; 
+    display: inline-block;
+}
+}
+</style>
